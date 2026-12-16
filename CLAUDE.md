@@ -221,6 +221,14 @@ O match com o Meta (campo `meta`, usado pela aba Meta Ads) exige `utm_campaign` 
 a coluna de `AD_UTM_COLUMN` batendo com uma linha real do Meta; quando casa, a venda
 herda a campanha/conjunto reais do Meta (para o gasto e a venda caírem na mesma linha
 das tabelas).
+## Funil horizontal (aba Meta Ads — interna, Dados Gerenciador e `/cliente/`)
+
+Card "Funil de vendas · do anúncio à compra" logo abaixo da combinação diária:
+Impressões (CPM) → Cliques (CTR) → Visitas na página (Connect Rate) → Carrinhos (Tx Carrinho)
+→ Checkouts (Tx Checkout) → Compras (Tx Compra), cada etapa com "1 a cada N".
+Compras = Purchases do pixel (`buyN()`), como a Tx Compra. `renderHFunnel()` no `app.js`;
+cores `--hf1..--hf7` em `identidade-visual.css`. No celular vira uma coluna.
+
 ## Aba Dados Gerenciador (só na dashboard interna)
 
 Mesma tela da aba Meta Ads (funil, combinação diária, indicadores, tabelas campanha →

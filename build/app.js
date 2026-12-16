@@ -644,6 +644,31 @@ function metaPrevTotals(pw){
   if(STATE.mSelAd.size){fM=fM.filter(r=>STATE.mSelAd.has(r.ad));fS=fS.filter(r=>STATE.mSelAd.has(r.ad));}
   return totals(fS,fM);
 }
+/* ---------------- funil horizontal (aba Meta Ads) ----------------
+   Impressões → Cliques → Visitas → Carrinhos → Checkouts → Compras, tudo do pixel do
+   Meta (compras = Purchases; sem a coluna, vendas casadas pela UTM — buyN). Cada etapa
+   mostra a taxa de passagem vinda da etapa anterior e "1 a cada N". */
+function renderHFunnel(id, t){
+  const host=document.getElementById(id); if(!host) return;
+  const d=derive(t), buy=buyN(t), rate=(a,b)=>b?a/b:null;
+  const oneIn=(r,verb)=>r&&r>0?('1 a cada '+intf(Math.round(1/r))+' '+verb):'—';
+  const st=[
+    {n:'Impressões', v:t.im, bl:'CPM', bv:brl(d.cpm), sub:'custo por mil impressões'},
+    {n:'Cliques', v:t.cl, bl:'CTR', bv:pct(d.ctr), sub:oneIn(d.ctr,'clica')},
+    {n:'Visitas na página', v:t.pv, bl:'Connect', bv:pct(d.cr), sub:d.cr!=null?(Math.round(d.cr*10)+' a cada 10 abrem a página'):'—'},
+  ].concat(HAS_ATC?[{n:'Carrinhos', v:t.atc, bl:'Tx Carrinho', bv:pct(d.txatc), sub:oneIn(d.txatc,'põe no carrinho')}]:[])
+   .concat([
+    {n:'Checkouts', v:t.ck, bl:'Tx Checkout', bv:pct(HAS_ATC?d.txck:d.vischk), sub:oneIn(HAS_ATC?d.txck:d.vischk,'vai ao checkout')},
+    {n:'Compras', v:buy, bl:'Tx Compra', bv:pct(rate(buy,t.ck)), sub:oneIn(rate(buy,t.ck),'compra')},
+  ]);
+  const n=st.length, H=(i)=>100-i*(40/n);   /* altura (%) que cai em linha reta da esquerda p/ direita */
+  const cols=['--hf1','--hf2','--hf3','--hf4','--hf5','--hf6','--hf7'];
+  host.innerHTML=st.map((s,i)=>{ const a=H(i), b=H(i+1), ta=(100-a)/2, tb=(100-b)/2;
+    return `<div class="hf-stage"><div class="hf-band" style="background:var(${cols[i%cols.length]});clip-path:polygon(0 ${ta}%,100% ${tb}%,100% ${100-tb}%,0 ${100-ta}%)">`+
+      `<div class="hf-num">${intf(s.v)}</div><div class="hf-badge"><small>${s.bl}</small><b>${s.bv}</b></div></div>`+
+      `<div class="hf-name">${s.n}</div><div class="hf-sub">${s.sub}</div></div>`; }).join('');
+}
+
 function renderMeta(){
   const GER = MSRC==='ger';
   document.getElementById('mProdCard').style.display = GER ? 'none' : '';
@@ -656,6 +681,7 @@ function renderMeta(){
   const t=totals(fS,fM), d=derive(t);
   const pw=prevWindow(); const tp = pw ? metaPrevTotals(pw) : null;
   renderFunnel('metaFunnel', funnelSteps(t, tp));
+  renderHFunnel('mHFunnel', t);
   if(CLIENT) renderCreatives('mCreat', fS, fM, true);
 
   const dd=daily(fS,fM);

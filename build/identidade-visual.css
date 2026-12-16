@@ -14,6 +14,9 @@
   /* séries de gráfico (paleta) */
   --c1:#3B5BDB; --c2:#E34948; --c3:#1BAF7A; --c4:#E8A400; --c5:#8AA0F0;
   --c6:#9B59B6; --c7:#16A085; --c8:#E67E22; --c9:#F97316; --c10:#6366F1;
+
+  /* Funil horizontal (aba Meta Ads): uma cor por etapa + texto */
+  --hf1:#22D3EE; --hf2:#2DD4BF; --hf3:#4ADE80; --hf4:#A3E635; --hf5:#FACC15; --hf6:#FB923C; --hf7:#C084FC; --hf-ink:#0F1117; --hf-badge:rgba(255,255,255,.72);
   /* paleta dos gráficos no tema claro = mantém as cores originais */
   --cc1:#3B5BDB; --cc2:#E34948; --cc3:#1BAF7A; --cc4:#E8A400; --cc5:#8AA0F0;
   --cc6:#9B59B6; --cc7:#16A085; --cc8:#E67E22; --cc9:#F97316; --cc10:#6366F1;
@@ -51,6 +54,9 @@
   /* PALETA base p/ bordas do funil (aprovada) */
   --c1:#3B82F6; --c2:#22C55E; --c3:#F59E0B; --c4:#8B5CF6; --c5:#EF4444;
   --c6:#06B6D4; --c7:#EC4899; --c8:#84CC16; --c9:#F97316; --c10:#6366F1;
+
+  /* Funil horizontal (aba Meta Ads): uma cor por etapa + texto */
+  --hf1:#22D3EE; --hf2:#2DD4BF; --hf3:#4ADE80; --hf4:#A3E635; --hf5:#FACC15; --hf6:#FB923C; --hf7:#C084FC; --hf-ink:#0F1117; --hf-badge:rgba(255,255,255,.72);
   /* PALETA dos GRÁFICOS — mais vívida/saturada (até 10 séries) */
   --cc1:#2F6BFF; --cc2:#16D66B; --cc3:#FFB020; --cc4:#9D5CFF; --cc5:#FF3B47;
   --cc6:#1FD5EC; --cc7:#FF4D8D; --cc8:#9BE015; --cc9:#FF8A1F; --cc10:#6D7BFF;

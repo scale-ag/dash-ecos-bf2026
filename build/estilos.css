@@ -124,6 +124,20 @@
   .chart-box{position:relative; height:260px}
   .chart-sm{height:190px}
 
+  /* Funil horizontal (aba Meta Ads) */
+  .hfunnel-card{margin-top:16px}
+  .hfunnel{display:flex; width:100%; margin-top:12px}
+  .hf-stage{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center}
+  .hf-band{width:100%; height:118px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:var(--hf-ink); border-right:1px dashed rgba(0,0,0,.25)}
+  .hf-stage:last-child .hf-band{border-right:0}
+  .hf-num{font-size:19px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+  .hf-badge{background:var(--hf-badge); border-radius:7px; padding:3px 9px; text-align:center; line-height:1.15}
+  .hf-badge small{display:block; font-size:8.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; opacity:.75}
+  .hf-badge b{font-size:12.5px}
+  .hf-name{margin-top:10px; font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; text-align:center}
+  .hf-sub{font-size:10.5px; color:var(--muted); text-align:center; margin-top:2px}
+  @media (max-width:900px){ .hfunnel{flex-direction:column; gap:6px} .hf-band{clip-path:none!important; border-radius:10px; border-right:0; height:auto; padding:10px} }
+
   /* Funnel */
   .funnel{display:flex; flex-direction:column; gap:7px}
   .step{display:flex; align-items:center; justify-content:space-between; gap:14px; row-gap:8px; flex-wrap:wrap; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:11px 15px; border-left:4px solid var(--accent-blue)}
