@@ -291,6 +291,7 @@
   .client-only{display:none}
   body.client-mode .client-only{display:block}
   body.client-mode .full-only{display:none!important}
+  body.client-mode .nav-item.client-only{display:flex}
   .dt a.cr-link{color:var(--accent-blue);text-decoration:none;white-space:nowrap}
 
   /* Quando e o que vende: gráficos dia da semana / hora + mapa de calor */

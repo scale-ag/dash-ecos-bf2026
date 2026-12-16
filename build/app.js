@@ -6,7 +6,7 @@ const MAIN_PRODUCT = B.main_product || 'Produto principal';
 const MAIN_PREFIX = B.main_product_prefix || '';
 const ALL_MAIN = !!B.all_products_main;      /* e-commerce: todo pedido = venda */
 const HAS_ATC = !!B.has_atc;                /* etapa Carrinho (Adds to Cart) disponível */
-const CLIENT = !!B.client_mode;             /* página /cliente/: só Visão Geral + criativos */
+const CLIENT = !!B.client_mode;             /* página /cliente/: Visão Geral (loja) + Meta Ads (Gerenciador) */
 if(CLIENT) document.body.classList.add('client-mode');
 
 /* ---------------- format ---------------- */
@@ -400,7 +400,7 @@ function convCharts(id1,id2,id3,dd){
 /* ---------------- tabela de criativos (página do cliente) ----------------
    Agrega por Ad Name (o mesmo criativo em campanhas diferentes soma junto).
    Hook = 3s/Impressões (só linhas com vídeo) · Hold = ThruPlays/3s · Ret75 = p75/3s. */
-function renderCreatives(id, fS, fM){
+function renderCreatives(id, fS, fM, noNR){
   const m={}; const g=k=>m[k]||(m[k]={sp:0,im:0,cl:0,imv:0,v3:0,thru:0,p75:0,vendas:0,fat:0,nv:0,rc:0});
   fM.forEach(r=>{ const a=g(r.ad); a.sp+=r.sp; a.im+=r.im; a.cl+=r.cl;
     if(r.v3){ a.imv+=r.im; a.v3+=r.v3; a.thru+=(r.thru||0); a.p75+=(r.p75||0); } });
@@ -418,7 +418,7 @@ function renderCreatives(id, fS, fM){
   renderTable({id, cols:[{key:'ad',label:'Criativo',type:'dim',big:true},{key:'link',label:'Ver',type:'link',w:70},
     {key:'gasto',label:'Gasto',type:'brl',heat:'gasto',w:110},{key:'cpm',label:'CPM',type:'brl'},{key:'ctr',label:'CTR',type:'pct'},
     {key:'hook',label:'Hook Rate',type:'pct',w:96},{key:'hold',label:'Hold Rate',type:'pct',w:96},{key:'ret75',label:'Retenção 75%',type:'pct',w:110},
-    {key:'vendas',label:'Vendas',type:'int'}].concat(HAS_NR?[{key:'nv',label:'Novos',type:'int',w:80},{key:'rc',label:'Recorrentes',type:'int',w:100}]:[])
+    {key:'vendas',label:'Vendas',type:'int'}].concat(HAS_NR&&!noNR?[{key:'nv',label:'Novos',type:'int',w:80},{key:'rc',label:'Recorrentes',type:'int',w:100}]:[])
     .concat([{key:'roas',label:'ROAS',type:'roas',heat:'roas'}]), rows, total:tot});
 }
 
@@ -602,7 +602,6 @@ function renderGeral(){
   comboChart('gCombo', dd);
   renderProdTable('gProd', fS);
 
-  if(CLIENT) renderCreatives('gCreat', fS.filter(s=>s.meta), fM);
   renderOrigens(fS);
   renderEstados(fS);
   renderNovosRecorrentes(fS);
@@ -650,12 +649,13 @@ function renderMeta(){
   document.getElementById('mQualWrap').style.display = GER ? 'none' : '';
   document.getElementById('mContentHint').textContent = GER ? 'Top 10 · valor de conversão das compras (pixel do Meta)' : 'Top 10 · utm_content · só Meta Ads';
   document.getElementById('noteM').innerHTML = GER
-    ? 'Números <b>só do Gerenciador de Anúncios</b> (queries do Meta): Vendas = <b>Purchases</b> e Faturamento = <b>Purchases Conversion Value</b>, como o pixel do Meta reporta (atribuição do Meta, inclui view-through), <b>sem cruzar</b> com a planilha de vendas da loja. Compare com a aba Meta Ads para ver a diferença entre o que o Meta atribui e o que a loja registrou pela UTM.'
+    ? 'Números <b>só do Gerenciador de Anúncios</b> (queries do Meta): Vendas = <b>Purchases</b> e Faturamento = <b>Purchases Conversion Value</b>, como o pixel do Meta reporta (atribuição do Meta, inclui view-through), <b>sem cruzar</b> com a planilha de vendas da loja.'+(CLIENT?'':' Compare com a aba Meta Ads para ver a diferença entre o que o Meta atribui e o que a loja registrou pela UTM.')
     : NOTE_M_DEFAULT;
   const F=metaScope(null), fM=F.fM, fS=F.fS;
   const t=totals(fS,fM), d=derive(t);
   const pw=prevWindow(); const tp = pw ? metaPrevTotals(pw) : null;
   renderFunnel('metaFunnel', funnelSteps(t, tp));
+  if(CLIENT) renderCreatives('mCreat', fS, fM, true);
 
   const dd=daily(fS,fM);
   convCharts('mCpmCtr','mCrVis','mConv', dd);
@@ -1050,7 +1050,7 @@ function ppApply(){
 }
 
 /* ---------------- navigation & boot ---------------- */
-function setPage(p){ if(CLIENT && p!=='ins') p='geral'; if(p==='ins' && !HAS_NR) p='geral'; if(p==='ger' && !B.has_meta_purchases) p='meta';
+function setPage(p){ if(CLIENT) p = ((p==='meta'||p==='ger') && B.has_meta_purchases) ? 'ger' : 'geral'; if(p==='ins' && !HAS_NR) p='geral'; if(p==='ger' && !B.has_meta_purchases) p='meta';
   const src = p==='ger' ? 'ger' : 'nuvem';
   if((p==='meta'||p==='ger') && src!==MSRC){ MSRC=src; STATE.mSelC.clear(); STATE.mSelA.clear(); STATE.mSelAd.clear(); }  /* troca de fonte: limpa seleções */
   STATE.page=p;
@@ -1060,7 +1060,7 @@ function setPage(p){ if(CLIENT && p!=='ins') p='geral'; if(p==='ins' && !HAS_NR)
   document.getElementById('page-rel').classList.toggle('active',p==='rel');
   document.getElementById('page-ia').classList.toggle('active',p==='ia');
   document.getElementById('page-ins').classList.toggle('active',p==='ins');
-  document.getElementById('ptitle').textContent = p==='meta'?'Meta Ads':p==='ger'?'Dados Gerenciador':(p==='rel'?'Relatórios':(p==='ia'?'IA Insights':(p==='ins'?'Insights':'Visão Geral')));
+  document.getElementById('ptitle').textContent = p==='meta'?'Meta Ads':p==='ger'?(CLIENT?'Meta Ads':'Dados Gerenciador'):(p==='rel'?'Relatórios':(p==='ia'?'IA Insights':(p==='ins'?'Insights':'Visão Geral')));
   document.getElementById('navToggle').checked=false;
   history.replaceState(null,'', '#'+p);
   renderAll();
@@ -1109,7 +1109,7 @@ const NOTE_M_DEFAULT = ALL_MAIN
   ? `Considera <b>apenas pedidos atribuídos ao Meta Ads</b> (utm_campaign + anúncio = Campaign Name + Ad Name). Cada pedido pago = 1 venda; Faturamento = valor total do pedido.`
   : `Considera <b>apenas vendas atribuídas ao Meta Ads</b> (utm_campaign + anúncio = Campaign Name + Ad Name). <b>Vendas/Custo por Compra/Tx Compra/Ticket</b> = produto principal (${esc(MAIN_PRODUCT)}); <b>Faturamento/ROAS</b> = todos os produtos do funil (orderbumps/upsells).`;
 document.getElementById('noteM').innerHTML = NOTE_M_DEFAULT;
-if(!B.has_meta_purchases){ const ng=document.getElementById('navGer'); if(ng) ng.style.display='none'; }  /* Dados Gerenciador precisa de Purchases nas queries */
+if(!B.has_meta_purchases){ ['navGer','navGerC'].forEach(id=>{ const ng=document.getElementById(id); if(ng) ng.style.display='none'; }); }  /* Dados Gerenciador precisa de Purchases nas queries */
 if(ALL_MAIN){ const pc=document.getElementById('gProdCard'); if(pc) pc.style.display='none'; }
 if(!HAS_NR){ const ni=document.getElementById('navIns'); if(ni) ni.style.display='none'; }  /* Insights depende da base de clientes */  /* substituída por "Vendas por produto" completa */
 document.getElementById('noteProdG').textContent = ALL_MAIN ? 'Pedidos que contêm cada produto · % sobre o total de pedidos' : MAIN_PRODUCT+' = 100% · demais em % (todas as vendas)';

@@ -25,8 +25,9 @@
     <div class="nav-item active" data-page="geral"><span class="ic">◱</span> Visão Geral</div>
     <div class="nav-item full-only" data-page="meta"><span class="ic">◨</span> Meta Ads</div>
     <div class="nav-item full-only" id="navGer" data-page="ger"><span class="ic">◧</span> Dados Gerenciador</div>
+    <div class="nav-item client-only" id="navGerC" data-page="ger"><span class="ic">◨</span> Meta Ads</div>
     <div class="nav-item full-only" data-page="rel"><span class="ic">▤</span> Relatórios</div>
-    <div class="nav-item" id="navIns" data-page="ins"><span class="ic">◎</span> Insights</div>
+    <div class="nav-item full-only" id="navIns" data-page="ins"><span class="ic">◎</span> Insights</div>
     <div class="nav-item full-only" data-page="ia"><span class="ic">✦</span> IA Insights</div>
     <div class="foot">Somente leitura · atualiza ~30 min<br><span id="buildFoot"></span></div>
   </aside>
@@ -80,14 +81,6 @@
             <div class="panel-chart"><h3>Evolução diária</h3><p class="hint">Vendas (barras) · Gasto (vermelha) · Faturamento (verde) · ROAS (linha preta, eixo próprio). Vendas/Faturamento = totais.</p><div class="chart-box"><canvas id="gCombo"></canvas></div></div>
             <div class="tbl-wrap tbl-normal"><table class="dt" id="gDaily"></table></div>
             <p class="note" style="padding:10px 15px 12px">Vendas e Faturamento = <b>totais</b> (todas as vendas). Taxas de conversão (Connect Rate, Tx Carrinho, Tx Checkout, Tx Compra, Tx Conversão) consideram <b>apenas Meta Ads</b>. Heatmap por coluna · último dia no topo · clique numa data para filtrar (Ctrl = várias).</p>
-          </div>
-        </div>
-
-        <div class="client-only">
-          <h2 class="sec-title">Criativos</h2>
-          <div class="card" style="padding:0">
-            <div class="tbl-wrap" style="max-height:640px"><table class="dt" id="gCreat"></table></div>
-            <p class="note" style="padding:10px 15px 12px"><b>Hook Rate</b> = visualizações de 3s / impressões · <b>Hold Rate</b> = ThruPlays / visualizações de 3s · <b>Retenção 75%</b> = visualizações a 75% do vídeo / visualizações de 3s (“—” = criativo sem vídeo). <b>Vendas</b> e <b>ROAS</b> = pedidos pagos da loja atribuídos ao anúncio pela UTM; <b>Novos</b> = 1ª compra na loja · <b>Recorrentes</b> = já tinham comprado antes. Clique no cabeçalho para ordenar.</p>
           </div>
         </div>
 
@@ -186,6 +179,14 @@
           <div class="thead-title">Anúncios</div>
           <div class="tbl-wrap tbl-double"><table class="dt" id="tAd"></table></div>
           <div class="pair-chart"><div class="pc-title">CAC por anúncio, por dia</div><canvas id="chAd"></canvas></div>
+        </div>
+
+        <div class="client-only">
+          <h2 class="sec-title">Criativos</h2>
+          <div class="card" style="padding:0">
+            <div class="tbl-wrap" style="max-height:640px"><table class="dt" id="mCreat"></table></div>
+            <p class="note" style="padding:10px 15px 12px"><b>Hook Rate</b> = visualizações de 3s / impressões · <b>Hold Rate</b> = ThruPlays / visualizações de 3s · <b>Retenção 75%</b> = visualizações a 75% do vídeo / visualizações de 3s (“—” = criativo sem vídeo). <b>Vendas</b> e <b>ROAS</b> = compras e valor de conversão reportados pelo Gerenciador de Anúncios (pixel do Meta). Clique no cabeçalho para ordenar.</p>
+          </div>
         </div>
 
         <div id="mQualWrap">

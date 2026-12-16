@@ -265,12 +265,18 @@ Influenciador 7 · IG Shopping 1 · App Nuvemshop 1.
 
 `CLIENT_PAGE_DIR = "cliente"` em `build/config.py` faz o `build.py` gerar também
 `dist/cliente/index.html` → **https://scale-ag.github.io/dash-ecos-bf2026/cliente/**
-(sem senha; link para enviar ao cliente). Mostra só a Visão Geral (funil, evolução
-diária, tabela por dia) + a tabela **Criativos** (por Ad Name): Gasto · CPM · CTR ·
-**Hook Rate** (3s / Impressões) · **Hold Rate** (ThruPlays / 3s) · **Retenção 75%**
-(Video Watches at 75% / 3s) · Vendas · ROAS + link do criativo. O HTML do cliente
-leva **só** esses dados (`client_data()` no `build.py`): sem campanha/conjunto,
-produtos, briefings nem Worker da IA.
+(sem senha; link para enviar ao cliente). Duas abas:
+- **Visão Geral** — dados totais da loja (funil, evolução diária, tabela por dia,
+  quando e o que vende, novos × recorrentes).
+- **Meta Ads** — a mesma tela da aba interna "Dados Gerenciador" (`page='ger'`,
+  `MSRC='ger'`): Vendas = Purchases e Faturamento = Purchases Conversion Value do
+  pixel, sem cruzar com a planilha; tabelas campanha → conjunto → anúncio + tabela
+  **Criativos** (por Ad Name): Gasto · CPM · CTR · **Hook Rate** (3s / Impressões) ·
+  **Hold Rate** (ThruPlays / 3s) · **Retenção 75%** (p75 / 3s) · Vendas · ROAS (pixel)
+  + link do criativo. Some se as queries não tiverem a coluna Purchases.
+O HTML do cliente leva **só** esses dados (`client_data()` no `build.py`): linhas do
+Meta com campanha/conjunto, vendas sem nome/e-mail/origem, sem briefings nem Worker da IA.
+A aba Insights não aparece no link do cliente.
 
 ## Clientes novos × recorrentes (Visão Geral — interna e `/cliente/`)
 

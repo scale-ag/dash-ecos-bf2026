@@ -719,11 +719,12 @@ def process_hourly(rows):
 # Página do cliente — só os dados que a Visão Geral + criativos usam
 # --------------------------------------------------------------------------- #
 def client_data(data: dict) -> dict:
-    """Cópia enxuta para o link do cliente: sem campanha/conjunto, sem produtos,
-    sem nome/e-mail, sem briefings nem Worker da IA. O que não está no HTML não
-    pode ser visto nem pelo código-fonte da página."""
+    """Cópia enxuta para o link do cliente: Visão Geral (loja) + aba Meta Ads com
+    os números do Gerenciador (por isso leva campanha/conjunto das linhas do Meta).
+    Sem nome/e-mail, sem origem/utm_source, sem briefings nem Worker da IA. O que
+    não está no HTML não pode ser visto nem pelo código-fonte da página."""
     b = dict(data["build"], client_mode=True, ia_worker_url="")
-    meta = [{k: v for k, v in m.items() if k not in ("camp", "adset")} for m in data["meta"]]
+    meta = [dict(m) for m in data["meta"]]
     sales = [{"d": s["d"], "h": s.get("h"), "nr": s.get("nr"), "uf": s.get("uf", ""), "prod": s["prod"], "ad": s["ad"] if s["meta"] else "",
               "val": s["val"], "main": s["main"], "meta": s["meta"]} for s in data["sales"]]
     used_ads = {m["ad"] for m in meta}
