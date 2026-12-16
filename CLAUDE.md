@@ -223,7 +223,7 @@ herda a campanha/conjunto reais do Meta (para o gasto e a venda caírem na mesma
 das tabelas).
 ## Funil horizontal (aba Meta Ads — interna, Dados Gerenciador e `/cliente/`)
 
-Card "Funil de vendas · do anúncio à compra" logo abaixo da combinação diária:
+Bloco "Funil de vendas · do anúncio à compra" dentro do painel da combinação diária, logo abaixo da tabela por dia:
 Impressões (CPM) → Cliques (CTR) → Visitas na página (Connect Rate) → Carrinhos (Tx Carrinho)
 → Checkouts (Tx Checkout) → Compras (Tx Compra), cada etapa com "1 a cada N".
 Compras = Purchases do pixel (`buyN()`), como a Tx Compra. `renderHFunnel()` no `app.js`;
